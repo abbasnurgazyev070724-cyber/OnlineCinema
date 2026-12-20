@@ -21,7 +21,7 @@
         <h2 th:text="${movie.title}"></h2>
         <p>[[${movie.genre}]] · [[${movie.releaseYear}]] · ★ [[${movie.rating}]]</p>
         <form th:action="@{/buy/{id}(id=${movie.id})}" method="post">
-            <button>Купить за [[${movie.price}]] ₸</button>
+            <button>Купить за [[${movie.price}]] сом</button>
         </form>
     </article>
 </div>
