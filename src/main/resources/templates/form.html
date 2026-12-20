@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Online Cinema</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav>
+    <a href="/">Все фильмы</a>
+    <a href="/library">Мои фильмы</a>
+    <a href="/admin">Админка</a>
+    <a href="/logout">Выйти</a>
+</nav>
+<h1>Карточка фильма</h1>
+<p th:text="${message}"></p>
+<form th:action="@{/admin/save}" th:object="${movie}" method="post">
+    <input type="hidden" th:field="*{id}">
+    <label>Название <input th:field="*{title}" maxlength="100" required></label>
+    <label>Жанр <input th:field="*{genre}" maxlength="50" required></label>
+    <label>Год <input type="number" th:field="*{releaseYear}" required></label>
+    <label>Рейтинг <input type="number" step="0.1" th:field="*{rating}" required></label>
+    <label>Цена в ₸ <input type="number" th:field="*{price}" required></label>
+    <label>Ролик (1–6) <input type="number" th:field="*{clip}" required></label>
+    <button>Сохранить</button>
+</form>
+</body>
+</html>

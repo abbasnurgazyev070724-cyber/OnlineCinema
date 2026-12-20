@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Online Cinema</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav>
+    <a href="/">Все фильмы</a>
+    <a href="/library">Мои фильмы</a>
+    <a href="/admin">Админка</a>
+    <a href="/logout">Выйти</a>
+</nav>
+<h1>Онлайн-кинотеатр</h1>
+<p>Короткие ролики по 12 секунд. Покупка учебная, деньги не списываются.</p>
+<div class="catalog">
+    <article th:each="movie : ${movies}">
+        <img th:src="@{/art/{n}.jpg(n=${movie.clip})}" alt="">
+        <h2 th:text="${movie.title}"></h2>
+        <p>[[${movie.genre}]] · [[${movie.releaseYear}]] · ★ [[${movie.rating}]]</p>
+        <form th:action="@{/buy/{id}(id=${movie.id})}" method="post">
+            <button>Купить за [[${movie.price}]] ₸</button>
+        </form>
+    </article>
+</div>
+</body>
+</html>
